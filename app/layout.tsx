@@ -45,13 +45,6 @@ export default function RootLayout({
         <Script id="motion-boot" strategy="beforeInteractive">
           {`try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion-ready')}}catch(e){}`}
         </Script>
-        <Script
-          defer
-          data-website-id="dfid_Nc0jpX0RiMgflrx2oEO1G"
-          data-domain="llandaffhouse.co.uk"
-          src="https://datafa.st/js/script.js"
-          strategy="afterInteractive"
-        />
         {children}
       </body>
     </html>

@@ -24,7 +24,7 @@ export default function CookiePage() {
             Back to home
           </Link>
           <h1>Cookie Policy</h1>
-          <p className="text-ink-500 text-[15px] mb-8">Last updated: June 2026</p>
+          <p className="text-ink-500 text-[15px] mb-8">Last updated: 2 December 2026</p>
 
           <h3>What are cookies?</h3>
           <p>
@@ -35,8 +35,8 @@ export default function CookiePage() {
 
           <h3>Cookies we use</h3>
           <p>
-            This website uses minimal cookies. We do not use advertising or
-            tracking cookies.
+            This website uses minimal cookies. We do not use advertising,
+            analytics or tracking cookies.
           </p>
 
           <table className="w-full border-collapse text-[15px] font-sans mb-6">
@@ -55,12 +55,7 @@ export default function CookiePage() {
               </tr>
               <tr className="border-b border-ink-100">
                 <td className="py-2 pr-4">Google Maps</td>
-                <td className="py-2 pr-4">Set by the embedded Google Maps iframe on the contact section</td>
-                <td className="py-2">Varies</td>
-              </tr>
-              <tr className="border-b border-ink-100">
-                <td className="py-2 pr-4">Google Fonts</td>
-                <td className="py-2 pr-4">May be set when loading typefaces from Google&apos;s servers</td>
+                <td className="py-2 pr-4">Set by the embedded Google Maps iframe on the contact and visiting pages</td>
                 <td className="py-2">Varies</td>
               </tr>
             </tbody>

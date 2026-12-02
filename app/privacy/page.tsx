@@ -24,7 +24,7 @@ export default function PrivacyPage() {
             Back to home
           </Link>
           <h1>Privacy Policy</h1>
-          <p className="text-ink-500 text-[15px] mb-8">Last updated: June 2026</p>
+          <p className="text-ink-500 text-[15px] mb-8">Last updated: 2 December 2026</p>
 
           <h3>Who we are</h3>
           <p>
@@ -59,6 +59,13 @@ export default function PrivacyPage() {
             third parties, except where required by law.
           </p>
 
+          <h3>Analytics</h3>
+          <p>
+            This website does not use an analytics provider. We do not place
+            analytics or advertising tracking cookies, and we do not send
+            browsing activity to a third-party analytics service.
+          </p>
+
           <h3>Your rights</h3>
           <p>Under UK data protection law (UK GDPR), you have the right to:</p>
           <ul className="list-disc pl-6 mb-4 space-y-1">
@@ -77,11 +84,14 @@ export default function PrivacyPage() {
           <h3>Third-party services</h3>
           <p>This website uses the following third-party services:</p>
           <ul className="list-disc pl-6 mb-4 space-y-1">
-            <li><strong>Google Fonts</strong> — to display typefaces. Google may collect anonymised usage data.</li>
-            <li><strong>Google Maps</strong> — embedded on the contact section to show our location.</li>
+            <li><strong>Google Maps</strong> — embedded on the contact and visiting pages to show our location.</li>
             <li><strong>Resend</strong> — to deliver contact form submissions to our email inbox.</li>
             <li><strong>Vercel</strong> — to host this website.</li>
           </ul>
+          <p>
+            Typefaces are self-hosted with the website and are not loaded from
+            Google Fonts at runtime.
+          </p>
 
           <h3>Complaints</h3>
           <p>
