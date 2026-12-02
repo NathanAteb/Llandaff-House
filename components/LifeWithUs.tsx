@@ -8,6 +8,7 @@ import {
   Utensils,
 } from "lucide-react";
 import { Eyebrow } from "./ui/Eyebrow";
+import { Reveal } from "./motion/Reveal";
 import { ReactNode } from "react";
 
 const highlights: { icon: ReactNode; text: string }[] = [
@@ -23,16 +24,16 @@ export function LifeWithUs() {
   return (
     <section className="py-24 max-md:py-16" id="life">
       <div className="max-w-[1200px] mx-auto px-6">
-        <div className="max-w-[760px] mb-12">
+        <Reveal className="max-w-[760px] mb-12">
           <Eyebrow className="block mb-3">Life with us</Eyebrow>
           <h2 className="mb-3">
             Spa days on Tuesday, a chef in the kitchen, a garden in the sun.
           </h2>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-[1.1fr_1fr] max-md:grid-cols-1 gap-16 items-center">
           {/* Photo collage */}
-          <div className="grid grid-cols-2 grid-rows-2 gap-3 aspect-square">
+          <Reveal className="grid grid-cols-2 grid-rows-2 gap-3 aspect-square">
             <div className="row-span-2 rounded-[18px] overflow-hidden bg-cream-200 relative">
               <Image
                 src="/photos/conservatory.jpeg"
@@ -60,10 +61,10 @@ export function LifeWithUs() {
                 className="object-cover"
               />
             </div>
-          </div>
+          </Reveal>
 
           {/* Copy */}
-          <div>
+          <Reveal delay={1}>
             <blockquote className="!mt-0">
               Our Activities Co-ordinator plans a monthly programme of activities
               and events — reminiscence groups (especially rewarding for
@@ -76,11 +77,11 @@ export function LifeWithUs() {
               foot spas, manicures and make-up for those who&apos;d like to take
               part. A chiropodist visits every 6–8 weeks.
             </p>
-          </div>
+          </Reveal>
         </div>
 
         {/* Highlights grid */}
-        <div className="mt-12 grid grid-cols-3 max-md:grid-cols-2 max-sm:grid-cols-1 gap-4 gap-x-8 p-8 bg-white border border-ink-100 rounded-[12px]">
+        <Reveal delay={2} className="mt-12 grid grid-cols-3 max-md:grid-cols-2 max-sm:grid-cols-1 gap-4 gap-x-8 p-8 bg-white border border-ink-100 rounded-[12px]">
           {highlights.map((h) => (
             <div
               key={h.text}
@@ -90,7 +91,7 @@ export function LifeWithUs() {
               {h.text}
             </div>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -6,6 +6,11 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Cookie Policy · Llandaff House Care Home",
+  description:
+    "Cookie policy for the Llandaff House Care Home website.",
+  alternates: {
+    canonical: "/cookies",
+  },
 };
 
 export default function CookiePage() {

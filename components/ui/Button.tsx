@@ -36,9 +36,14 @@ export function Button({ variant = "primary", className, children, ...rest }: Bu
 
 export function LinkButton({ variant = "primary", className, children, href, onClick, ...rest }: LinkButtonProps) {
   function handleClick(e: React.MouseEvent<HTMLAnchorElement>) {
-    if (href.startsWith("#")) {
+    const hashIndex = href.indexOf("#");
+    const hash = hashIndex === -1 ? null : href.slice(hashIndex);
+    const onHome = typeof window !== "undefined" && window.location.pathname === "/";
+    const isHomeHash = Boolean(hash && (href.startsWith("#") || href.startsWith("/#")));
+
+    if (isHomeHash && onHome && hash) {
       e.preventDefault();
-      const el = document.querySelector(href);
+      const el = document.querySelector(hash);
       if (el) el.scrollIntoView({ behavior: "smooth" });
     }
     onClick?.(e);

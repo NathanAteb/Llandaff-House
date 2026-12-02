@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Home, Flower2, MapPin, Cat, Users, CalendarHeart } from "lucide-react";
 import { Eyebrow } from "./ui/Eyebrow";
 import { Fact } from "./ui/Fact";
+import { Reveal } from "./motion/Reveal";
 import { ReactNode } from "react";
 
 const facts: { icon: ReactNode; title: string; sub: string }[] = [
@@ -18,7 +19,7 @@ export function About() {
     <section className="py-24 max-md:py-16" id="about">
       <div className="max-w-[1200px] mx-auto px-6">
         <div className="grid grid-cols-[1.1fr_1fr] max-md:grid-cols-1 gap-16 items-start">
-          <div>
+          <Reveal>
             <Eyebrow className="block mb-3">Welcome</Eyebrow>
             <h2 className="mb-3">Truly your home — in a Welsh village we love.</h2>
             <p className="text-[19px]">
@@ -41,8 +42,8 @@ export function About() {
               coming towards the end of life, to be reassured we will do everything
               we possibly can to maintain their choices, dignity and respect.
             </p>
-          </div>
-          <div className="rounded-[18px] overflow-hidden bg-cream-200 aspect-[4/5] max-md:aspect-[4/3] relative">
+          </Reveal>
+          <Reveal delay={1} className="rounded-[18px] overflow-hidden bg-cream-200 aspect-[4/5] max-md:aspect-[4/3] relative">
             <Image
               src="/photos/exterior.jpeg"
               alt="The front of Llandaff House on Mwrwg Road, with the teal sign and a blue summer sky."
@@ -50,12 +51,14 @@ export function About() {
               sizes="(max-width: 860px) 100vw, 45vw"
               className="object-cover"
             />
-          </div>
+          </Reveal>
         </div>
 
         <div className="mt-12 grid grid-cols-3 max-md:grid-cols-2 max-sm:grid-cols-1 gap-4">
-          {facts.map((f) => (
-            <Fact key={f.title} {...f} />
+          {facts.map((f, i) => (
+            <Reveal key={f.title} delay={(Math.min(i, 5) as 0 | 1 | 2 | 3 | 4 | 5)}>
+              <Fact {...f} />
+            </Reveal>
           ))}
         </div>
       </div>

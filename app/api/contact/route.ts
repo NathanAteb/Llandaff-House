@@ -2,7 +2,13 @@ import { Resend } from "resend";
 import { NextResponse } from "next/server";
 import { buildEnquiryEmail } from "./enquiry-email";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+function getResendClient() {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    throw new Error("RESEND_API_KEY is not configured.");
+  }
+  return new Resend(apiKey);
+}
 
 export async function POST(req: Request) {
   const body = await req.json();
@@ -29,16 +35,25 @@ export async function POST(req: Request) {
     message: message || undefined,
   });
 
-  const { error } = await resend.emails.send({
-    from: "Llandaff House <hello@notify.ateb.ai>",
-    to: "llandaffhouse@aol.com",
-    replyTo: email || undefined,
-    subject,
-    html,
-  });
+  try {
+    const resend = getResendClient();
+    const { error } = await resend.emails.send({
+      from: "Llandaff House <hello@notify.ateb.ai>",
+      to: "llandaffhouse@aol.com",
+      replyTo: email || undefined,
+      subject,
+      html,
+    });
 
-  if (error) {
-    console.error("Resend error:", error);
+    if (error) {
+      console.error("Resend error:", error);
+      return NextResponse.json(
+        { error: "Failed to send message." },
+        { status: 500 }
+      );
+    }
+  } catch (error) {
+    console.error("Contact form error:", error);
     return NextResponse.json(
       { error: "Failed to send message." },
       { status: 500 }

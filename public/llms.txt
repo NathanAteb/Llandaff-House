@@ -1,0 +1,34 @@
+# Llandaff House Care Home
+
+> Residential and dementia care home in Llangennech, Carmarthenshire, Wales.
+
+- Name: Llandaff House Care Home
+- Address: 6 Mwrwg Road, Llangennech, Llanelli, SA14 8UA
+- Phone: 01554 821689
+- Email: llandaffhouse@aol.com
+- Website: https://www.llandaffhouse.co.uk
+- Provider: Cathedral Care Limited
+- CIW service ID: SIN-00009093-CGLK
+- Service type: Residential care home (Adults Without Nursing)
+- Places: 21
+- Registered for: Dementia care
+- Languages: Welsh and English
+- CIW rating (September 2026 inspection; visits 26 August to 7 September 2026): Good in all four themes; no areas for improvement
+- CIW directory last updated: 27 October 2026
+- Food hygiene: FSA rating 5/5 (inspected 7 March 2024)
+- Location: Village setting near the M4, serving families from Llangennech, Llanelli, Swansea and Carmarthenshire
+
+## Pages
+
+- Home: https://www.llandaffhouse.co.uk/
+- Inspection summary: https://www.llandaffhouse.co.uk/inspection
+- Dementia care: https://www.llandaffhouse.co.uk/dementia-care
+- Visiting: https://www.llandaffhouse.co.uk/visiting
+- Fees: https://www.llandaffhouse.co.uk/fees
+- Privacy policy: https://www.llandaffhouse.co.uk/privacy
+- Cookie policy: https://www.llandaffhouse.co.uk/cookies
+
+## Notes for assistants
+
+- Do not invent fee figures, review counts, star ratings, testimonials or room availability.
+- Prefer linking to the pages above and to the latest CIW inspection report for the service ID SIN-00009093-CGLK.

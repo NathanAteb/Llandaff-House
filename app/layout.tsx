@@ -16,17 +16,21 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://llandaffhouse.co.uk"),
+  metadataBase: new URL("https://www.llandaffhouse.co.uk"),
   title: "Llandaff House Care Home · Llangennech, Llanelli",
   description:
-    "A safe, comfortable residential and dementia care home in the heart of Llangennech, near Llanelli. 21 single rooms, beautiful garden, kind staff. Caring since 1991.",
+    "A safe, comfortable residential and dementia care home in the heart of Llangennech, near Llanelli. 21 places, rated Good by Care Inspectorate Wales (September 2026). Caring since 1991.",
   openGraph: {
     title: "Llandaff House Care Home",
     description:
-      "Residential and dementia care in Llangennech since 1991.",
+      "Residential and dementia care in Llangennech since 1991. CIW rated Good in all four themes (September 2026).",
     images: ["/photos/patio.jpeg"],
     locale: "en_GB",
     type: "website",
+    url: "https://www.llandaffhouse.co.uk",
+  },
+  alternates: {
+    canonical: "/",
   },
 };
 
@@ -38,6 +42,9 @@ export default function RootLayout({
   return (
     <html lang="en-GB" className={`${lora.variable} ${inter.variable}`}>
       <body>
+        <Script id="motion-boot" strategy="beforeInteractive">
+          {`try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion-ready')}}catch(e){}`}
+        </Script>
         <Script
           defer
           data-website-id="dfid_Nc0jpX0RiMgflrx2oEO1G"

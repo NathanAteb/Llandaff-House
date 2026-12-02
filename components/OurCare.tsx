@@ -1,5 +1,6 @@
 import { HeartHandshake, Brain, HandHelping } from "lucide-react";
 import { Eyebrow } from "./ui/Eyebrow";
+import { Reveal } from "./motion/Reveal";
 import { ReactNode } from "react";
 
 const cards: { icon: ReactNode; title: string; body: string }[] = [
@@ -24,7 +25,7 @@ export function OurCare() {
   return (
     <section className="py-24 max-md:py-16 bg-cream-100" id="care">
       <div className="max-w-[1200px] mx-auto px-6">
-        <div className="max-w-[760px] mb-12">
+        <Reveal className="max-w-[760px] mb-12">
           <Eyebrow className="block mb-3">Our care</Eyebrow>
           <h2 className="mb-3">Adapted to each person, every day.</h2>
           <p className="text-[19px] text-ink-700">
@@ -32,12 +33,13 @@ export function OurCare() {
             — while keeping their independence and identity at the centre of
             everything we do.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-3 max-md:grid-cols-1 gap-6">
-          {cards.map((c) => (
-            <div
+          {cards.map((c, i) => (
+            <Reveal
               key={c.title}
+              delay={(Math.min(i + 1, 5) as 1 | 2 | 3 | 4 | 5)}
               className="bg-white border border-ink-100 rounded-[12px] shadow-sm p-8 flex flex-col gap-3"
             >
               <span className="w-11 h-11 rounded-[8px] bg-teal-50 text-teal-700 inline-flex items-center justify-center mb-2">
@@ -49,7 +51,7 @@ export function OurCare() {
               <p className="font-sans text-[17px] text-ink-700 leading-[1.55] m-0">
                 {c.body}
               </p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
