@@ -6,6 +6,11 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Privacy Policy · Llandaff House Care Home",
+  description:
+    "Privacy policy for Llandaff House Care Home, operated by Cathedral Care Limited.",
+  alternates: {
+    canonical: "/privacy",
+  },
 };
 
 export default function PrivacyPage() {

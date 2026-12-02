@@ -1,11 +1,19 @@
 import { Wordmark } from "./Wordmark";
 import Link from "next/link";
 
+const exploreLinks = [
+  { href: "/inspection", label: "Inspection" },
+  { href: "/dementia-care", label: "Dementia care" },
+  { href: "/visiting", label: "Visiting" },
+  { href: "/fees", label: "Fees" },
+  { href: "/#contact", label: "Contact" },
+];
+
 export function SiteFooter() {
   return (
     <footer className="bg-teal-500 text-white pt-16 pb-8 font-sans text-[15px] leading-[1.55]">
       <div className="max-w-[1200px] mx-auto px-6">
-        <div className="grid grid-cols-[1.4fr_1fr_1fr_1fr] max-sm:grid-cols-2 gap-8 mb-12">
+        <div className="grid grid-cols-[1.4fr_1fr_1fr_1fr] max-md:grid-cols-2 gap-8 mb-12">
           <div>
             <Link href="/" className="inline-flex mb-4">
               <Wordmark variant="white" />
@@ -31,6 +39,19 @@ export function SiteFooter() {
 
           <div className="flex flex-col gap-1">
             <h4 className="font-sans text-[13px] tracking-[0.14em] uppercase text-white/60 m-0 mb-3">
+              Explore
+            </h4>
+            <p className="m-0 flex flex-col gap-1.5">
+              {exploreLinks.map((link) => (
+                <Link key={link.href} href={link.href} className="!text-white underline">
+                  {link.label}
+                </Link>
+              ))}
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <h4 className="font-sans text-[13px] tracking-[0.14em] uppercase text-white/60 m-0 mb-3">
               Ring us
             </h4>
             <p className="m-0">
@@ -42,13 +63,7 @@ export function SiteFooter() {
                 llandaffhouse@aol.com
               </a>
             </p>
-          </div>
-
-          <div className="flex flex-col gap-1">
-            <h4 className="font-sans text-[13px] tracking-[0.14em] uppercase text-white/60 m-0 mb-3">
-              Compliance
-            </h4>
-            <p className="m-0">
+            <p className="m-0 mt-4 text-white/70">
               CIW Ref: SIN-00009093-CGLK
               <br />
               Manager: Mrs Rhian Siddell-Owen

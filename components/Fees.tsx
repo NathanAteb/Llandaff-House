@@ -16,7 +16,7 @@ export function Fees() {
               self-funding or exploring local authority support, we&apos;ll
               guide you through it step by step.
             </p>
-            <LinkButton variant="primary" href="#contact" className="mt-2">
+            <LinkButton variant="primary" href="/#contact" className="mt-2">
               <MessageCircle className="w-[18px] h-[18px]" strokeWidth={1.75} />
               Talk to us about fees
             </LinkButton>

@@ -6,12 +6,21 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 const navLinks = [
-  { href: "#about", label: "About" },
-  { href: "#care", label: "Our care" },
-  { href: "#life", label: "Life with us" },
-  { href: "#inspection", label: "Inspection" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#about", label: "About" },
+  { href: "/#care", label: "Our care" },
+  { href: "/#life", label: "Life with us" },
+  { href: "/dementia-care", label: "Dementia care" },
+  { href: "/inspection", label: "Inspection" },
+  { href: "/visiting", label: "Visiting" },
+  { href: "/fees", label: "Fees" },
+  { href: "/#contact", label: "Contact" },
 ];
+
+function getHash(href: string): string | null {
+  const index = href.indexOf("#");
+  if (index === -1) return null;
+  return href.slice(index);
+}
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -27,14 +36,21 @@ export function SiteHeader() {
   }, []);
 
   function handleNavClick(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
-    if (href.startsWith("#")) {
+    const hash = getHash(href);
+    const onHome = window.location.pathname === "/";
+    const isHomeHash = Boolean(hash && (href.startsWith("#") || href.startsWith("/#")));
+
+    if (isHomeHash && onHome && hash) {
       e.preventDefault();
       setMenuOpen(false);
-      const el = document.querySelector(href);
+      const el = document.querySelector(hash);
       if (el) {
         el.scrollIntoView({ behavior: "smooth" });
       }
+      return;
     }
+
+    setMenuOpen(false);
   }
 
   return (
@@ -45,23 +61,27 @@ export function SiteHeader() {
           : "bg-white border-ink-100"
       }`}
     >
-      <div className="w-full max-w-[1200px] mx-auto px-6 flex items-center gap-8">
-        <Link 
-          href="/" 
-          aria-label="Llandaff House — home" 
-          onClick={(e) => { if (window.location.pathname === "/") { handleNavClick(e, "#top"); } }}
+      <div className="w-full max-w-[1200px] mx-auto px-6 flex items-center gap-6">
+        <Link
+          href="/"
+          aria-label="Llandaff House — home"
+          onClick={(e) => {
+            if (window.location.pathname === "/") {
+              handleNavClick(e, "/#top");
+            }
+          }}
         >
           <Wordmark />
         </Link>
 
         {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-6 ml-auto" aria-label="Primary">
+        <nav className="hidden lg:flex items-center gap-4 ml-auto" aria-label="Primary">
           {navLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
-              className="font-sans text-[17px] font-medium text-ink-900 !no-underline py-1.5 px-0.5 border-b-2 border-transparent transition-colors duration-150 hover:text-teal-600 hover:border-teal-300"
+              className="font-sans text-[16px] font-medium text-ink-900 !no-underline py-1.5 px-0.5 border-b-2 border-transparent transition-colors duration-150 hover:text-teal-600 hover:border-teal-300"
             >
               {link.label}
             </a>
@@ -70,7 +90,7 @@ export function SiteHeader() {
 
         <a
           href="tel:01554821689"
-          className={`hidden md:inline-flex items-center gap-2 font-sans font-semibold text-[17px] text-teal-700 no-underline px-3.5 py-2 rounded-full transition-colors duration-300 ${
+          className={`hidden lg:inline-flex items-center gap-2 font-sans font-semibold text-[16px] text-teal-700 no-underline px-3.5 py-2 rounded-full transition-colors duration-300 ${
             scrolled ? "bg-teal-50/80" : "bg-teal-50"
           } hover:bg-teal-100`}
         >
@@ -78,9 +98,9 @@ export function SiteHeader() {
           01554 821689
         </a>
 
-        {/* Mobile hamburger */}
+        {/* Mobile / tablet hamburger */}
         <button
-          className="md:hidden ml-auto p-2 text-ink-900"
+          className="lg:hidden ml-auto p-2 text-ink-900"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
         >
@@ -90,7 +110,7 @@ export function SiteHeader() {
 
       {/* Mobile menu */}
       <div
-        className={`md:hidden absolute top-[84px] left-0 right-0 bg-white/90 backdrop-blur-xl border-b shadow-lg grid transition-all duration-300 ease-out ${
+        className={`lg:hidden absolute top-[84px] left-0 right-0 bg-white/90 backdrop-blur-xl border-b shadow-lg grid transition-all duration-300 ease-out ${
           menuOpen
             ? "grid-rows-[1fr] opacity-100 border-ink-100"
             : "grid-rows-[0fr] opacity-0 border-transparent pointer-events-none"

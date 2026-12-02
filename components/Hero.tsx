@@ -18,7 +18,7 @@ export function Hero() {
       {/* CIW badge — desktop only (top-right) */}
       <div className="absolute z-[2] top-8 right-8 hidden sm:inline-flex bg-white text-ink-900 px-4 py-3 rounded-full font-sans text-[15px] font-semibold items-center gap-2 shadow-lg">
         <ShieldCheck className="w-4 h-4 text-teal-600" strokeWidth={2} />
-        CIW inspected · December 2024
+        CIW Good · September 2026
       </div>
 
       {/* Content */}
@@ -34,7 +34,7 @@ export function Hero() {
           kindness, dignity and respect.
         </p>
         <div className="flex gap-3 flex-wrap">
-          <LinkButton variant="primary" href="#contact" className="!bg-white !text-teal-500 hover:!bg-ink-100 shadow-[0_10px_28px_rgba(15,23,42,0.4)]">
+          <LinkButton variant="primary" href="/#contact" className="!bg-white !text-teal-500 hover:!bg-ink-100 shadow-[0_10px_28px_rgba(15,23,42,0.4)]">
             <Calendar className="w-[18px] h-[18px]" strokeWidth={1.75} />
             Arrange a visit
           </LinkButton>
@@ -49,7 +49,7 @@ export function Hero() {
           {/* CIW badge — mobile only (inline) */}
           <div className="sm:hidden inline-flex bg-white/20 backdrop-blur-sm text-white px-4 py-3 rounded-full font-sans text-[15px] font-semibold items-center gap-2">
             <ShieldCheck className="w-4 h-4" strokeWidth={2} />
-            CIW inspected · December 2024
+            CIW Good · September 2026
           </div>
         </div>
       </div>

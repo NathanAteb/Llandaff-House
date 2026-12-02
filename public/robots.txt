@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://llandaffhouse.co.uk/sitemap.xml
+Sitemap: https://www.llandaffhouse.co.uk/sitemap.xml
