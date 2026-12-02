@@ -42,6 +42,9 @@ export default function RootLayout({
   return (
     <html lang="en-GB" className={`${lora.variable} ${inter.variable}`}>
       <body>
+        <Script id="motion-boot" strategy="beforeInteractive">
+          {`try{if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('motion-ready')}}catch(e){}`}
+        </Script>
         <Script
           defer
           data-website-id="dfid_Nc0jpX0RiMgflrx2oEO1G"

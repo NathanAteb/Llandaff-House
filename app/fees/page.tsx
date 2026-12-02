@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LinkButton } from "@/components/ui/Button";
+import { Reveal } from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
   title: "Fees & Funding · Llandaff House Care Home",
@@ -31,14 +32,14 @@ export default function FeesPage() {
           <div className="max-w-[800px] mx-auto px-6">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 font-sans text-[15px] font-medium text-teal-600 no-underline hover:text-teal-700 mb-6"
+              className="hero-enter inline-flex items-center gap-1.5 font-sans text-[15px] font-medium text-teal-600 no-underline hover:text-teal-700 mb-6"
             >
               <ArrowLeft className="w-4 h-4" strokeWidth={2} />
               Back to home
             </Link>
-            <Eyebrow className="block mb-3">Fees &amp; funding</Eyebrow>
-            <h1 className="mb-4">Funding shouldn&apos;t be stressful.</h1>
-            <p className="text-[19px] text-ink-700 mb-0">
+            <Eyebrow className="hero-enter hero-enter-delay-1 block mb-3">Fees &amp; funding</Eyebrow>
+            <h1 className="hero-enter hero-enter-delay-2 mb-4">Funding shouldn&apos;t be stressful.</h1>
+            <p className="hero-enter hero-enter-delay-3 text-[19px] text-ink-700 mb-0">
               We know this can feel overwhelming. Whether you are self-funding
               or exploring local authority support, we will guide you through it
               step by step.
@@ -49,7 +50,7 @@ export default function FeesPage() {
         <section className="py-24 max-md:py-16">
           <div className="max-w-[1200px] mx-auto px-6">
             <div className="grid grid-cols-[1.1fr_1fr] max-md:grid-cols-1 gap-16 items-start">
-              <div>
+              <Reveal>
                 <h2 className="mb-4">How fees work in general</h2>
                 <p>
                   Care home fees vary depending on each person&apos;s needs and
@@ -103,9 +104,9 @@ export default function FeesPage() {
                     Visiting information
                   </LinkButton>
                 </div>
-              </div>
+              </Reveal>
 
-              <div className="rounded-[18px] overflow-hidden bg-cream-200 aspect-[4/5] max-md:aspect-[4/3] relative">
+              <Reveal delay={1} className="rounded-[18px] overflow-hidden bg-cream-200 aspect-[4/5] max-md:aspect-[4/3] relative">
                 <Image
                   src="/photos/garden.jpeg"
                   alt="The garden at Llandaff House Care Home"
@@ -113,7 +114,7 @@ export default function FeesPage() {
                   sizes="(max-width: 860px) 100vw, 45vw"
                   className="object-cover"
                 />
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>

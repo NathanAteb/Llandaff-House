@@ -1,6 +1,7 @@
 import { Utensils, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { Eyebrow } from "./ui/Eyebrow";
+import { Reveal } from "./motion/Reveal";
 
 const CIW_REPORT_URL =
   "https://digital.careinspectorate.wales/backend/directory/service/SIN-00009093-CGLK/LatestInspectionReport";
@@ -9,16 +10,16 @@ export function CIWInspection() {
   return (
     <section className="py-24 max-md:py-16 bg-sage-100" id="inspection">
       <div className="max-w-[1200px] mx-auto px-6">
-        <div className="max-w-[760px] mb-12">
+        <Reveal className="max-w-[760px] mb-12">
           <Eyebrow className="block mb-3">Care Inspectorate Wales</Eyebrow>
           <h2 className="mb-3">Rated Good in every theme.</h2>
           <p className="text-[19px] text-ink-700">
             Our September 2026 Care Inspectorate Wales inspection rated Llandaff
             House Good across all four themes, with no areas for improvement.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-[1.4fr_1fr] max-md:grid-cols-1 gap-16 items-center p-12 max-md:p-8 bg-white border border-ink-100 rounded-[18px] shadow-sm">
+        <Reveal className="grid grid-cols-[1.4fr_1fr] max-md:grid-cols-1 gap-16 items-center p-12 max-md:p-8 bg-white border border-ink-100 rounded-[18px] shadow-sm">
           <div>
             <p className="font-serif text-[27px] max-md:text-[22px] text-ink-900 leading-[1.25] m-0 mb-4">
               Good · Well-being · Care and support · Environment · Leadership
@@ -70,7 +71,7 @@ export function CIWInspection() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
